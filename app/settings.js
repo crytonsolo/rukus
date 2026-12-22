@@ -211,10 +211,10 @@ const pages = {
       ),
       prefs.platform !== "linux" &&
         row(
-          tr("Show RUKUS in"),
+          tr("Show Opensky in"),
           "",
           segments(
-            tr("Show RUKUS in"),
+            tr("Show Opensky in"),
             [
               ["bar", tr(places[0])],
               ["dock", tr(places[1])],
@@ -410,7 +410,7 @@ const pages = {
       section("language", tr("Language"), languageName(prefs.language)),
       prefs.voice &&
         toggles(
-          tr("Start listening when RUKUS opens"),
+          tr("Start listening when Opensky opens"),
           prefs.hears === "ai" &&
             (followsWindow()
               ? tr(
@@ -497,7 +497,7 @@ const pages = {
           {
             value: "never",
             title: tr("Never"),
-            detail: tr("RUKUS acts without checking with you."),
+            detail: tr("Opensky acts without checking with you."),
           },
         ],
         prefs.reviewMode,
@@ -545,14 +545,14 @@ const pages = {
       return [
         tip(
           tr(
-            "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens RUKUS.",
+            "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens Opensky.",
           ),
         ),
       ];
     return [
       caps(prefs.shortcutKeys),
       prefs.shortcutKeys.length
-        ? tip(tr("Opens and hides RUKUS from any app."))
+        ? tip(tr("Opens and hides Opensky from any app."))
         : tip(tr("Not set"), "warn"),
       two(btn("sec", tr("Change"), () => recordShortcut())),
     ];
@@ -567,7 +567,7 @@ const pages = {
       section(
         "instructions",
         tr("Instructions"),
-        tr("How RUKUS should work with you"),
+        tr("How Opensky should work with you"),
       ),
       prefs.screens?.length > 0 &&
         h(".lab", null, tr("Screen to share until you quit")),
@@ -696,7 +696,7 @@ const pages = {
   },
   updates() {
     return [
-      row("RUKUS " + prefs.version, prefs.updateProgress, ""),
+      row("Opensky " + prefs.version, prefs.updateProgress, ""),
       prefs.packaged &&
         toggles(
           tr(prefs.updatesItself ? "Update automatically" : "Check every day"),
