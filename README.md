@@ -1,45 +1,61 @@
 <p align="center">
-  <img src="assets/icon.svg" width="104" alt="RUKUS icon" />
+  <a href="https://saadkamal.github.io/opensky/"><img src="docs/social.png" width="600" alt="Opensky — Your computer, by voice. Open source. Use your ChatGPT plan, your own key or local AI."></a>
 </p>
 
-<h1 align="center">RUKUS</h1>
-<p align="center"><strong>MAKE NOISE. MAKE MOVES.</strong></p>
-<p align="center">A desktop AI agent for macOS, Windows and Linux. Control your computer by voice or text.</p>
+# The best open-source alternative to OpenAI Skydive
+
+**Opensky is a free AI desktop agent for macOS, Windows and Linux.** Tell it what to do by voice or text. It can open apps, point to buttons, click, scroll and type across windows. Sign in with ChatGPT, use your own API key, or [keep everything on your computer](docs/local.md). Voice works as soon as you install it on Mac and Windows.
+
+**[Download Opensky](#download)** · [33-second demo](https://saadkamal.github.io/opensky/#demo) · [Quick start](#quick-start) · [Compare with Skydive](#opensky-vs-openai-skydive) · [FAQ](#frequently-asked-questions) · [74 languages](docs/languages/README.md)
+
+**📣 [Thank you, and where I want to take Opensky](ANNOUNCEMENT.md).** A note from Saad to everyone who’s using Opensky or helping to build it.
+
+[Community discussions](https://github.com/saadkamal/opensky/discussions) · [Roadmap and where to help](ROADMAP.md) · [Product guide](PRODUCT.md) · [Every screen](design/SCREENS.md) · [Contributing](CONTRIBUTING.md) · [Security and privacy](SECURITY.md) · [How decisions are made](GOVERNANCE.md)
 
 <p align="center">
-  <a href="https://github.com/crytonsolo/rukus/actions"><img alt="GitHub Actions" src="https://img.shields.io/github/actions/workflow/status/crytonsolo/rukus/ci.yml?label=build" /></a>
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-c6ff36?labelColor=101010" /></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="docs/demo/opensky.gif" width="640" alt="Asked to pull up reviews for a pink camera, Opensky opens the review and spots that it covers the white version."></a>
 </p>
 
-RUKUS is an independently maintained, branded distribution based on [OpenSky](https://github.com/saadkamal/opensky). It aims to preserve the upstream desktop-control capabilities while building a distinct product identity and experience.
+**“Can you pull up the reviews?”** I was shopping for a pink camera. Opensky found the only review and pointed out that it was for the white version. [How I recorded it](#shopping-by-voice).
 
-**Brand:** charcoal black · warm off-white · acid lime  
-**Tagline:** Make noise. Make moves.
+<p align="center">
+  <a href="https://github.com/saadkamal/opensky/actions/workflows/ci.yml"><img alt="Build and test" src="https://github.com/saadkamal/opensky/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/saadkamal/opensky/releases"><img alt="GitHub release" src="https://img.shields.io/github/v/release/saadkamal/opensky?color=2768ed&amp;label=download"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-1767d6"></a>
+  <a href="docs/linux.md"><img alt="Omarchy setup" src="https://img.shields.io/badge/Omarchy-Hyprland-165d74"></a>
+</p>
 
-## Project status
+## Download
 
-This repository is undergoing a staged brand transformation. The current work focuses on application identity, visual design, desktop surfaces and packaging metadata. Core functionality is being retained; platform builds and end-to-end behaviour must be verified before publishing releases.
+[Opensky 0.9.9](https://github.com/saadkamal/opensky/releases/tag/v0.9.9) · [SHA-256 checksums](https://github.com/saadkamal/opensky/releases/download/v0.9.9/SHA256SUMS) · [Build from source](#build-from-source)
 
-## Development
+| Desktop               | Download                                                                                                                                                                                                                       | First launch                                                                                                             |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| macOS · Apple Silicon | [**Mac installer (.dmg)**](https://github.com/saadkamal/opensky/releases/download/v0.9.9/Opensky-0.9.9-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.9/Opensky-0.9.9-mac-arm64.zip)       | Open the DMG and drag Opensky to Applications.                                                                           |
+| Windows · x64         | [**Windows installer (.exe)**](https://github.com/saadkamal/opensky/releases/download/v0.9.9/Opensky-0.9.9-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.9/Opensky-0.9.9-win-x64.zip) | Run Setup. For the ZIP, extract the whole folder and open `Opensky.exe`.                                                 |
+| Linux · x64           | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.9.9/Opensky-0.9.9-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.9.9/Opensky-0.9.9-linux-x64.tar.gz)        | Install the [desktop tools](docs/linux.md) and make the AppImage executable. For tar.gz, extract it and run `./opensky`. |
 
-- Node.js 22.13 or later
-- Install dependencies with `npm install`
-- Run the desktop app with `npm start`
-- Run tests with `npm test`
-- Check formatting and tests with `npm run check`
+**The Mac and Windows downloads are signed.** Apple also notarized the Mac app and disk image.
 
-Refer to the existing project documentation and source history for platform permissions, local AI services, security, supported commands and development architecture. Documentation will be progressively updated for RUKUS as each subsystem is validated.
+**Updating from 0.8.0 or earlier?** Your AI, keys and settings stay. The app looks different and setup is new, so you may want to run **Settings → More → Set up again**. Leave Smart App Control enabled on Windows.
 
-## Upstream attribution
+**Try it without an account or API key.** When setup asks you to choose an AI, press **Decide later** and finish. Type `label Hello` in the bar and press Enter. A label appears on your screen. Next, type `open downloads` to open your Downloads folder. Both commands run on your computer.
 
-RUKUS is based on [OpenSky](https://github.com/saadkamal/opensky), originally created by Saad Kamal and contributors. The upstream project is distributed under the MIT License. See [LICENSE](LICENSE) and retain all applicable copyright and license notices.
+**Voice is included on Mac and Windows.** Setup asks for your microphone and tries it with you. By default, speech becomes text on your computer. With a live conversation, your voice goes to the AI you chose. **Settings → Voice** shows who hears you, so check it before you speak. If you said no to the microphone, open **Settings → Access → Microphone**. On Linux, [add Whisper yourself](docs/local.md#add-voice-with-whisper) or let an AI that understands speech hear you.
 
-## Brand palette
+**Using Omarchy?** Follow the [Hyprland guide](docs/linux.md) to float the bar and bind shortcuts to show and stop it. Use one active display on Hyprland. X11 uses `xdotool`.
 
-- Acid lime: `#C6FF36`
-- Near black: `#101010`
-- Charcoal: `#202020`
-- Warm off-white: `#F4F1E9`
+**Using GNOME on Wayland?** [Set up the desktop portal](docs/linux.md#gnome-on-wayland). Approve GNOME’s permission dialog when it opens.
+
+**Using niri or Sway?** Try the [experimental mode](docs/linux.md#niri-and-sway) for `scroll`, `screenshot`, `open` and `label` on one active display. Keyboard commands, voice and model requests are disabled.
+
+### Updates
+
+Opensky keeps itself up to date. Once a day, it gets new versions from GitHub in the background, about 130 to 190 MB each, and installs them when you quit. If you’d rather not wait, press **Restart** when the bar says an update is ready. It never restarts by itself. Before the first check, a message tells you about this and lets you turn it off. You can change it under **Settings → More → Updates**, or choose **Check for updates** there or in the menu bar or tray.
+
+On 0.9.0 or earlier, choose **Check for updates** once to get this. If you’re on Windows 0.6.0, quit Opensky from the tray and run the latest installer once.
+
+Keep the AppImage in a folder you can write to. The Windows ZIP, the Linux archive and an app that runs from the disk image can’t replace themselves, so Opensky shows you a link to the new version.
 
 ## Quick start
 
