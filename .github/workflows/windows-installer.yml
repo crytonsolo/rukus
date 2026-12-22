@@ -1,0 +1,75 @@
+name: RUKUS Windows installer
+
+on:
+  push:
+    branches:
+      - rukus-brand-transformation
+    paths:
+      - "package.json"
+      - "package-lock.json"
+      - "app/**"
+      - "assets/**"
+      - "design/**"
+      - "scripts/**"
+      - "packaging/**"
+      - ".github/workflows/windows-installer.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rukus-windows-installer-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows-x64:
+    name: Build RUKUS for Windows (x64)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out RUKUS
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Validate the lockfile
+        run: node scripts/check-lockfile.js
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Run project checks
+        run: npm run check
+
+      - name: Build native speech and local AI servers and package RUKUS
+        run: npm run dist -- --x64 --publish never
+
+      - name: Verify the Windows installer
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem dist -Filter "RUKUS-*-win-x64-Setup.exe" | Select-Object -First 1
+          if (-not $installer) {
+            throw "RUKUS Windows installer was not produced."
+          }
+          if ($installer.Length -lt 50MB) {
+            throw "Installer is unexpectedly small ($($installer.Length) bytes)."
+          }
+          Write-Host "Verified installer: $($installer.FullName) ($($installer.Length) bytes)"
+
+      - name: Upload the RUKUS Windows installer
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: RUKUS-Windows-x64
+          path: |
+            dist/RUKUS-*-win-x64-Setup.exe
+            dist/RUKUS-*-win-x64.zip
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
